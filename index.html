@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ninth — ранги</title>
+<meta name="description" content="Генин · Чунин · Джоунин · Каге — обери свій ранг.">
+<meta property="og:title" content="Ninth">
+<meta property="og:description" content="Генин · Чунин · Джоунин · Каге">
+<meta property="og:image" content="https://aqqqua01.github.io/ninth-sub-pages/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://aqqqua01.github.io/ninth-sub-pages/">
+<link rel="canonical" href="https://aqqqua01.github.io/ninth-sub-pages/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&text=Ninth&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&text=%E4%B9%9D%E4%B8%8B%E5%BF%8D%E4%B8%AD%E4%B8%8A%E5%BD%B1&display=swap" rel="stylesheet">
+<script>
+  document.documentElement.classList.add("js");
+  try { if (sessionStorage.getItem("seen")) document.documentElement.classList.add("seen"); sessionStorage.setItem("seen", "1"); } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #07070a;
+    --ink: #f2efe9;
+    --dim: #8a8794;
+    --line: rgba(255,255,255,.08);
+    --jp: "Noto Serif JP", "Yu Mincho", "MS Mincho", serif;
+    --display: "Unbounded", system-ui, sans-serif;
+    --body: "Manrope", system-ui, sans-serif;
+    --brush: "Permanent Marker", "Unbounded", cursive;
+    --orange: #ff6a1a; --orange-2: #ffb35c; --cyan: #29c7ff; --cyan-2: #a8ecff;
+  }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); color-scheme: dark; }
+  body {
+    min-height: 100svh;
+    background:
+      radial-gradient(1200px 600px at 50% 115%, rgba(255,106,26,.14), transparent 60%),
+      radial-gradient(900px 500px at 50% -10%, rgba(41,199,255,.10), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* плівкове зерно */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #embers { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: clamp(28px, 6vh, 64px) max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+
+  /* ---------- шапка (як банер каналу) ---------- */
+  header { position: relative; text-align: center; margin-bottom: clamp(30px, 6vh, 60px); }
+  .ava {
+    position: relative; display: block; width: 116px; height: 116px; margin: 0 auto;
+    border-radius: 50%; padding: 4px; isolation: isolate;
+  }
+  /* м'яке сяйво за аватаркою */
+  .ava::after {
+    content: ""; position: absolute; inset: -70%; z-index: -2; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255,106,26,.28), rgba(41,199,255,.10) 55%, transparent);
+  }
+  .ava::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1;
+    background: conic-gradient(var(--orange), var(--cyan), var(--orange));
+    animation: turn 4s linear infinite;
+    box-shadow: 0 0 40px -6px var(--orange);
+  }
+  .ava img { width: 100%; height: 100%; border-radius: 50%; display: block; border: 3px solid var(--bg); object-fit: cover; }
+  .brand {
+    margin-top: 14px;
+    font: clamp(40px, 7vw, 64px)/1 var(--brush); letter-spacing: .02em;
+    background: linear-gradient(180deg, #fff 35%, var(--cyan-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 24px rgba(41,199,255,.25));
+  }
+  .tag {
+    position: relative; margin-top: 12px;
+    font: 600 12px/1 var(--display); letter-spacing: .42em; text-transform: uppercase; color: var(--dim);
+  }
+  .tag b { color: var(--orange-2); font-weight: 600; }
+
+  /* ---------- ранги ---------- */
+  .ranks {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    align-items: end;
+  }
+  .rank {
+    --c: #fff; --c2: #fff;
+    position: relative; isolation: isolate;
+    display: flex; flex-direction: column;
+    min-height: var(--h);
+    padding: 22px 20px 20px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s;
+  }
+
+  /* світло за курсором */
+  .rank::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c) 22%, transparent), transparent 60%);
+  }
+  /* обводка, що світиться біля курсора — кольором свого рангу */
+  .edge {
+    position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.5px; pointer-events: none;
+    background: radial-gradient(170px circle at var(--mx, 50%) var(--my, 0%),
+                var(--c2), var(--c) 30%, color-mix(in srgb, var(--c) 30%, transparent) 60%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity .35s;
+  }
+  /* сяйво знизу — сильніше з кожним рангом */
+  .rank::after {
+    content: ""; position: absolute; left: -20%; right: -20%; bottom: -55%; height: 90%; z-index: -2;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--c) calc(var(--glow) * 1%), transparent), transparent);
+    filter: blur(10px);
+  }
+
+  .r-f { --c: #4fd1a5; --c2: #b6ffe4; --h: 380px; --glow: 22; --i: 0; }
+  .r-b { --c: #29c7ff; --c2: #c8f2ff; --h: 410px; --glow: 30; --i: 1; }
+  .r-a { --c: #9b7bff; --c2: #e2d8ff; --h: 440px; --glow: 40; --i: 2; }
+  .r-s { --c: #ff6a1a; --c2: #ffc35c; --h: 480px; --glow: 55; --i: 3; }
+
+  .letter {
+    /* буква цілком усередині картки — її лінії не зливаються з рамкою */
+    position: absolute; right: 18px; top: 4px; z-index: -1;
+    font: 800 136px/1 var(--display);
+    color: var(--c); opacity: .3;
+    filter: url(#outline);   /* обведення силуету: F, B, A без внутрішніх ліній */
+    transition: opacity .4s, translate .6s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .kanji {
+    writing-mode: vertical-rl;
+    align-self: flex-start;
+    font: 900 72px/1 var(--jp);
+    letter-spacing: .04em;
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c) 50%, transparent));
+  }
+  .kanji span {
+    background: linear-gradient(180deg, var(--c2), var(--c));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .body { margin-top: auto; }
+  .name { font: 800 26px/1.05 var(--display); letter-spacing: -.02em; }
+  .price { margin-top: 8px; color: var(--dim); font: 700 14px/1 var(--body); }
+  .price b { color: var(--ink); font-size: 18px; }
+
+  /* що відкриває ранг */
+  /* шкала рівня: літера + тонка смужка (не кнопки) */
+  .pips { display: flex; gap: 5px; margin: 16px 0 20px; }
+  .pips i {
+    position: relative; flex: 1; display: block; padding-bottom: 9px; text-align: center;
+    font: 600 10px/1 var(--display); font-style: normal; letter-spacing: .08em;
+    color: rgba(255,255,255,.2);
+  }
+  .pips i::before, .pips i.on::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px;
+  }
+  .pips i::before { background: rgba(255,255,255,.07); }
+  .pips i.on { color: var(--c2); }
+  .pips i.on::after {
+    background: linear-gradient(90deg, var(--c), var(--c2));
+    box-shadow: 0 0 10px -1px color-mix(in srgb, var(--c) 70%, transparent);
+    transform-origin: left center;
+  }
+  .pips i:nth-child(1) { --l: 0; } .pips i:nth-child(2) { --l: 1; }
+  .pips i:nth-child(3) { --l: 2; } .pips i:nth-child(4) { --l: 3; }
+
+  .btns { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    height: 46px; padding: 0 16px; border-radius: 13px;
+    font: 700 14px/1 var(--body); text-decoration: none; color: var(--ink);
+    transition: transform .2s, background .3s, box-shadow .3s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .tgp, .web svg { display: none; }
+  .tg {
+    color: #0a0a0c;
+    background: linear-gradient(180deg, var(--c2), var(--c));
+    box-shadow: 0 8px 24px -10px var(--c);
+  }
+  .web { background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+  .btn:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
+
+  /* каге — рамка, що обертається */
+  .r-s { border-color: transparent; }
+  .r-s .ring {
+    position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: 1; pointer-events: none;
+    overflow: hidden;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .r-s .ring::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 260%; aspect-ratio: 1; translate: -50% -50%;
+    background: conic-gradient(transparent 0 50%, color-mix(in srgb, var(--c) 60%, transparent) 62%, var(--c) 72%, var(--c2) 80%, transparent 92%);
+    animation: turn 5s linear infinite;
+  }
+  @keyframes turn { to { rotate: 360deg; } }
+  /* декоративне не виділяється мишкою чи пальцем */
+  .letter, .kanji, .pips, .crown, .tag, footer, .price, .btn, .nine, .hanko {
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  }
+  /* «все» — поруч із назвою Каге */
+  .name { display: inline-block; }
+  .crown {
+    display: inline-block; vertical-align: 5px; margin-left: 10px;
+    font: 600 10px/1 var(--display); letter-spacing: .25em; text-transform: uppercase;
+    padding: 7px 9px 7px 11px; border-radius: 99px;
+    color: var(--c2); background: color-mix(in srgb, var(--c) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  }
+
+  footer {
+    margin-top: 36px; text-align: center; color: var(--dim);
+    font: 600 11px/1.6 var(--display); letter-spacing: .3em; text-transform: uppercase;
+  }
+  footer span { display: inline-block; width: 34px; height: 1px; background: var(--line); vertical-align: middle; margin: 0 12px; }
+
+  @media (hover: hover) {
+    .rank:hover { transform: translateY(-6px); }
+    .rank:hover::before, .rank:hover .edge { opacity: 1; }
+    .rank:hover .letter { opacity: .75; translate: -4px 4px; }
+    .tg:hover { box-shadow: 0 10px 34px -6px var(--c); }
+    .web:hover { background: rgba(255,255,255,.11); }
+  }
+  /* анімації поза екраном стоять */
+  .off::before { animation-play-state: paused !important; }
+
+  /* ---------- ПОЯВА ----------
+     1) з темряви знизу піднімається іскра і запалює кільце аватарки
+     2) проявляється аватарка, пензлем пишеться Ninth
+     3) картки піднімаються сходинками F → S, пензлем проявляються ієрогліфи
+     4) доступ «тече» вгору: F загоряється на всіх 4 картках, B — на трьох, A — на двох, S — лише в Каге
+     5) Каге «вмикається» останнім: рамка і позначка «все»
+     --k: 1 — перший показ; .3 — повторний у цій вкладці */
+  :root { --k: 1; }
+  .seen { --k: .3; }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes up { from { opacity: 0; translate: 0 14px; } }
+
+  #embers { animation: fade 1.8s calc(.3s * var(--k)) backwards; }
+
+  .spark {
+    position: fixed; left: 50%; top: calc(clamp(28px, 6vh, 64px) + 58px); z-index: 3;
+    width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; pointer-events: none;
+    background: #fff;
+    box-shadow: 0 0 10px 3px var(--orange-2), 0 0 34px 10px rgba(255,106,26,.55);
+    opacity: 0;
+    animation: spark calc(.9s * var(--k)) cubic-bezier(.25,.6,.35,1) both;
+  }
+  @keyframes spark {
+    0% { translate: 0 100vh; opacity: 0; }
+    12% { opacity: 1; }
+    78% { translate: 0 0; scale: 1; opacity: 1; }
+    100% { translate: 0 0; scale: 9; opacity: 0; }
+  }
+  .ava::before { animation: turn 4s linear infinite, ringIn calc(.7s * var(--k)) cubic-bezier(.2,1.4,.4,1) calc(.68s * var(--k)) backwards; }
+  @keyframes ringIn { from { opacity: 0; scale: .4; } }
+  .ava::after { animation: fade calc(1.4s * var(--k)) calc(.72s * var(--k)) backwards; }
+  .ava img { animation: avaIn calc(.7s * var(--k)) cubic-bezier(.3,.7,.2,1) calc(.85s * var(--k)) backwards; }
+  @keyframes avaIn { from { clip-path: circle(0% at 50% 50%); scale: 1.15; } to { clip-path: circle(50% at 50% 50%); } }
+  .brand { animation: write calc(.75s * var(--k)) cubic-bezier(.6,0,.2,1) calc(1.05s * var(--k)) backwards; }
+  @keyframes write { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px -20px -20px -20px); } }
+  .tag { animation: up calc(.6s * var(--k)) ease-out calc(1.4s * var(--k)) backwards; }
+
+  /* картка ховається, поки скрипт не скаже «go» (без скрипта все видно одразу) */
+  .js .rank:not(.go) { opacity: 0; }
+  .rank.go { animation: rise calc(.9s * var(--k)) cubic-bezier(.2,.8,.2,1) var(--d0) backwards; }
+  @keyframes rise { from { opacity: 0; translate: 0 48px; } }
+  .rank.go::after { animation: fade calc(1.2s * var(--k)) calc(var(--d0) + .15s * var(--k)) backwards; }
+  .rank.go .kanji { animation: brush calc(1s * var(--k)) cubic-bezier(.7,0,.2,1) calc(var(--d0) + .4s * var(--k)) backwards; }
+  @keyframes brush { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-30px); } }
+  .rank.go .letter { animation: fade calc(1s * var(--k)) calc(var(--d0) + .55s * var(--k)) backwards; }
+  /* хвиля доступу: рівень l загоряється в усіх картках одночасно */
+  .rank.go .pips i.on, .rank.go .pips i.on::after {
+    --pd: calc(var(--d0) + (.9s + var(--l) * .2s - var(--n) * .12s) * var(--k));
+  }
+  .rank.go .pips i.on { animation: pipText calc(.3s * var(--k)) var(--pd) backwards; }
+  .rank.go .pips i.on::after { animation: pipOn calc(.45s * var(--k)) cubic-bezier(.2,1.3,.4,1) var(--pd) backwards; }
+  @keyframes pipText { from { color: rgba(255,255,255,.22); } }
+  @keyframes pipOn { from { opacity: .4; scale: 0 1; } }
+  .rank.go .ring { animation: fade calc(.8s * var(--k)) calc(var(--d0) + (1.75s - var(--n) * .12s) * var(--k)) backwards; }
+  .rank.go .crown { animation: pop calc(.5s * var(--k)) cubic-bezier(.2,1.5,.4,1) calc(var(--d0) + (1.8s - var(--n) * .12s) * var(--k)) backwards; }
+  @keyframes pop { from { opacity: 0; scale: .5; } }
+  .rank.go .btns { animation: up calc(.5s * var(--k)) ease-out calc(var(--d0) + .3s * var(--k)) backwards; }
+  footer { animation: fade calc(.8s * var(--k)) calc(3.3s * var(--k)) backwards; }
+
+  /* ---------- ПАСХАЛКИ ----------
+     аватарка: 9 тапів підряд «заряджають» кільце → пробудження (九 = дев'ять, Ninth)
+     слово Ninth: пишеться наново + печатка-ханко 九
+     (класи A/B чергуються, щоб анімацію можна було повторити, не зачіпаючи анімацію появи) */
+  .ava, .brand { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .ava { --R: 68px; }
+  .ava.tA img { animation: tapA .4s cubic-bezier(.3,1.7,.5,1); }
+  .ava.tB img { animation: tapB .4s cubic-bezier(.3,1.7,.5,1); }
+  @keyframes tapA { 35% { scale: .88; } }
+  @keyframes tapB { 35% { scale: .88; } }
+  .ticks { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  .ava.charging .ticks { opacity: 1; }
+  .ticks i {
+    position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+    background: rgba(255,255,255,.14);
+    transform: rotate(calc(var(--t) * 40deg - 90deg)) translateX(var(--R));
+    transition: background .2s, box-shadow .2s;
+  }
+  .ticks i.lit { background: var(--orange-2); box-shadow: 0 0 8px 1px var(--orange); }
+  .ava.awake { animation: awake 1.3s cubic-bezier(.2,.9,.3,1); }
+  @keyframes awake { 12% { scale: 1.14; } 35% { scale: .97; } }
+  .ava.awake::before { animation-duration: .45s, calc(.7s * var(--k)); }
+  .wave {
+    position: fixed; z-index: 4; border-radius: 50%; pointer-events: none;
+    border: 2px solid var(--orange-2); box-shadow: 0 0 24px var(--orange), inset 0 0 24px var(--orange);
+    animation: wave 1.1s cubic-bezier(.1,.6,.3,1) forwards;
+  }
+  .wave.c2 { border-color: var(--cyan-2); box-shadow: 0 0 24px var(--cyan), inset 0 0 24px var(--cyan); animation-delay: .12s; opacity: 0; }
+  @keyframes wave { 0% { scale: 1; opacity: .9; } 100% { scale: 16; opacity: 0; } }
+  .nine {
+    position: absolute; left: 50%; top: -30px; translate: -50% 0; z-index: -1; pointer-events: none;
+    font: 900 clamp(220px, 40vw, 320px)/1 var(--jp);
+    background: linear-gradient(180deg, var(--orange-2), var(--orange) 45%, transparent 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    opacity: 0; user-select: none;
+  }
+  .nine.on { animation: nine 2.2s cubic-bezier(.2,.8,.3,1); }
+  @keyframes nine { 0% { opacity: 0; scale: 1.3; } 18% { opacity: .5; scale: 1; } 100% { opacity: 0; scale: .97; } }
+  .ranks.sA .pips i.on::after { animation: pipA .5s cubic-bezier(.2,1.3,.4,1) calc(.35s + var(--l) * .16s) backwards; }
+  .ranks.sB .pips i.on::after { animation: pipB .5s cubic-bezier(.2,1.3,.4,1) calc(.35s + var(--l) * .16s) backwards; }
+  @keyframes pipA { from { opacity: .4; scale: 0 1; } }
+  @keyframes pipB { from { opacity: .4; scale: 0 1; } }
+
+  .brand.wA { animation: writeA .7s cubic-bezier(.6,0,.2,1); }
+  .brand.wB { animation: writeB .7s cubic-bezier(.6,0,.2,1); }
+  @keyframes writeA { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px); } }
+  @keyframes writeB { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px); } }
+  .hanko {
+    position: absolute; width: 44px; height: 44px; display: grid; place-items: center; pointer-events: none;
+    border: 2.5px solid #e23a2e; border-radius: 7px; color: #e23a2e;
+    font: 900 28px/1 var(--jp); filter: url(#ink); opacity: 0; rotate: -12deg;
+    box-shadow: inset 0 0 0 2px rgba(226,58,46,.15);
+  }
+  .hanko.hA { animation: stampA 2.6s cubic-bezier(.2,.9,.3,1); }
+  .hanko.hB { animation: stampB 2.6s cubic-bezier(.2,.9,.3,1); }
+  @keyframes stampA { 0% { opacity: 0; scale: 2.4; rotate: -2deg; } 16% { opacity: 1; scale: .9; rotate: -12deg; } 24% { scale: 1; } 80% { opacity: .95; } 100% { opacity: 0; } }
+  @keyframes stampB { 0% { opacity: 0; scale: 2.4; rotate: -2deg; } 16% { opacity: 1; scale: .9; rotate: -12deg; } 24% { scale: 1; } 80% { opacity: .95; } 100% { opacity: 0; } }
+  header.jA { animation: joltA .28s .4s; }
+  header.jB { animation: joltB .28s .4s; }
+  @keyframes joltA { 25% { translate: 0 2px; } 60% { translate: 0 -1px; } }
+  @keyframes joltB { 25% { translate: 0 2px; } 60% { translate: 0 -1px; } }
+
+  /* ---------- вікно з промокодом (після пробудження) ---------- */
+  .promo {
+    position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px;
+    background: rgba(5,5,8,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    opacity: 0; transition: opacity .35s;
+  }
+  .promo[hidden] { display: none; }
+  #embers.top { z-index: 70; }
+  .promo.open { opacity: 1; }
+  .promo-card {
+    --c: var(--orange); --c2: #ffc35c;
+    position: relative; width: min(360px, 100%); padding: 34px 26px 24px; text-align: center;
+    border-radius: 24px; isolation: isolate; overflow: hidden;
+    background: linear-gradient(180deg, #1a120d, #0d0b0c 70%);
+    border: 1px solid rgba(255,140,60,.28);
+    box-shadow: 0 30px 80px -20px rgba(255,106,26,.45), 0 0 0 1px rgba(0,0,0,.6);
+    translate: 0 24px; scale: .94; transition: translate .5s cubic-bezier(.2,1.2,.3,1), scale .5s cubic-bezier(.2,1.2,.3,1);
+  }
+  .promo.open .promo-card { translate: 0 0; scale: 1; }
+  .promo-card::before {   /* сяйво зверху */
+    content: ""; position: absolute; left: 50%; top: -120px; width: 320px; height: 240px; translate: -50% 0; z-index: -1;
+    background: radial-gradient(closest-side, rgba(255,106,26,.35), transparent);
+  }
+  .promo-x {
+    position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; border: 0; cursor: pointer; color: var(--dim); background: rgba(255,255,255,.05);
+  }
+  .promo-x svg { width: 16px; height: 16px; }
+  .promo-x:hover { color: var(--ink); background: rgba(255,255,255,.1); }
+  .promo-seal {
+    width: 58px; height: 58px; margin: 0 auto 16px; display: grid; place-items: center;
+    border: 3px solid #e23a2e; border-radius: 9px; color: #e23a2e; rotate: -10deg;
+    font: 900 36px/1 var(--jp); filter: url(#ink);
+    -webkit-user-select: none; user-select: none;
+  }
+  .promo.open .promo-seal { animation: seal .6s cubic-bezier(.2,.9,.3,1) .15s backwards; }
+  @keyframes seal { 0% { opacity: 0; scale: 2.4; rotate: 0deg; } 60% { opacity: 1; scale: .92; rotate: -10deg; } }
+  .promo-title { font: 600 12px/1.4 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+  .promo-title b { font-family: var(--jp); color: var(--orange-2); letter-spacing: 0; }
+  .promo-off {
+    margin-top: 10px; font: 800 76px/1 var(--display); letter-spacing: -.04em;
+    background: linear-gradient(180deg, #fff 10%, var(--c2) 45%, var(--c));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 30px rgba(255,106,26,.45));
+  }
+  .promo-text { margin-top: 4px; font: 700 15px/1.3 var(--body); color: var(--ink); }
+  .promo-code {
+    width: 100%; margin-top: 22px; padding: 14px 16px; border-radius: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(255,106,26,.08); border: 1.5px dashed rgba(255,160,80,.55); color: var(--ink);
+    transition: background .25s, border-color .25s, transform .15s;
+  }
+  .promo-code:hover { background: rgba(255,106,26,.14); }
+  .promo-code:active { transform: scale(.98); }
+  .promo-code:focus-visible, .promo-x:focus-visible { outline: 2px solid var(--orange-2); outline-offset: 3px; }
+  .promo-val { font: 800 19px/1 var(--display); letter-spacing: .12em; }
+  .promo-code, .promo-x { -webkit-user-select: none; user-select: none; }
+  .promo-card:focus { outline: none; }
+  .promo-code em {
+    font: 700 12px/1 var(--body); font-style: normal; white-space: nowrap;
+    padding: 8px 11px; border-radius: 9px; color: #0a0a0c;
+    background: linear-gradient(180deg, var(--c2), var(--c));
+  }
+  .promo-code.done { border-style: solid; border-color: rgba(120,230,170,.6); background: rgba(80,210,150,.08); }
+  .promo-code.done em { background: linear-gradient(180deg, #b6ffe4, #4fd1a5); }
+  .promo-hint { margin-top: 12px; font: 700 12px/1.4 var(--body); color: var(--dim); }
+  @media (max-width: 360px) { .promo-off { font-size: 64px; } .promo-val { font-size: 16px; } }
+
+  /* ---------- адаптив ---------- */
+  @media (max-width: 960px) {
+    .ranks { grid-template-columns: repeat(2, 1fr); }
+    .rank { --h: 0 !important; min-height: 400px; }
+  }
+  /* ТЕЛЕФОН: компактні рядки-«драбина» — Каге зверху, Генин знизу, всі 4 на одному екрані */
+  @media (max-width: 560px) {
+    main { padding-top: clamp(20px, 4vh, 40px); }
+    header { margin-bottom: 22px; }
+    .ava { width: 92px; height: 92px; --R: 56px; }
+    .hanko { width: 36px; height: 36px; font-size: 23px; }
+    .spark { top: calc(clamp(20px, 4vh, 40px) + 46px); }
+    .brand { margin-top: 10px; font-size: 40px; }
+    .tag { margin-top: 8px; font-size: 11px; letter-spacing: .36em; }
+
+    .ranks { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+    .rank {
+      min-height: 0; display: grid; grid-template-columns: 40px 1fr; align-items: center; column-gap: 14px;
+      padding: 14px 14px 14px 16px; border-radius: 18px;
+    }
+    .rank::after { bottom: -120%; height: 160%; left: 30%; right: -10%; }
+    .letter, .crown { display: none; }
+    .kanji { font-size: 30px; align-self: center; justify-self: center; letter-spacing: 0; }
+
+    .body {
+      margin-top: 0; display: grid; align-items: center; column-gap: 10px; row-gap: 9px;
+      grid-template-columns: 1fr auto; grid-template-areas: "name btns" "pips btns";
+    }
+    .name { grid-area: name; font-size: 19px; }
+    .price { display: none; }
+    .pips { grid-area: pips; margin: 0; gap: 4px; max-width: 150px; }
+    .pips i { font-size: 9px; padding-bottom: 7px; }
+
+    .btns { grid-area: btns; display: flex; gap: 6px; }
+    .btn { height: 46px; border-radius: 14px; }
+    .tg { padding: 0 14px 0 12px; gap: 7px; font-size: 15px; min-width: 88px; }
+    .tg svg { width: 17px; height: 17px; }
+    .tgt, .wt {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    .tgp { display: inline; }
+    .web { width: 46px; padding: 0; }
+    .web svg { display: block; width: 19px; height: 19px; opacity: .8; }
+
+    footer { margin-top: 26px; font-size: 10px; letter-spacing: .16em; }
+    footer span { width: 18px; margin: 0 8px; }
+  }
+  @media (max-width: 360px) {
+    .pips { max-width: 120px; }
+    .tg { min-width: 0; padding: 0 12px 0 10px; }
+    .name { font-size: 17px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+  </filter>
+  <filter id="outline" x="-2%" y="-2%" width="104%" height="104%">
+    <feMorphology in="SourceGraphic" operator="dilate" radius="1.4" result="d"/>
+    <feComposite in="d" in2="SourceGraphic" operator="out"/>
+  </filter>
+</svg>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<span class="spark" aria-hidden="true"></span>
+<main>
+  <header>
+    <div class="nine" aria-hidden="true">九</div>
+    <div class="ava"><img src="img/avatar.webp" alt="Ninth" width="116" height="116" fetchpriority="high"></div>
+    <h1 class="brand">Ninth</h1>
+    <p class="tag" data-i="tag">обери <b>ранг</b></p>
+  </header>
+
+  <section class="ranks">
+    <article class="rank r-f">
+      <span class="letter" aria-hidden="true">F</span>
+      <div class="kanji" aria-hidden="true"><span>下忍</span></div>
+      <div class="body">
+        <h2 class="name" data-i="f">Генин</h2>
+        <p class="price"><b>$1.5</b> <span data-i="mo">/ міс</span></p>
+        <div class="pips" aria-label="Доступ: F"><i class="on">F</i><i>B</i><i>A</i><i>S</i></div>
+        <div class="btns">
+          <a class="btn tg" href="https://t.me/tribute/app?startapp=s1e1Y"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg><span class="tgt">Telegram</span><span class="tgp">$1.5</span></a>
+          <a class="btn web" href="https://web.tribute.tg/s/1e1Y" target="_blank" rel="noopener" aria-label="Web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span class="wt">Web</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="rank r-b">
+      <span class="letter" aria-hidden="true">B</span>
+      <div class="kanji" aria-hidden="true"><span>中忍</span></div>
+      <div class="body">
+        <h2 class="name" data-i="b">Чунин</h2>
+        <p class="price"><b>$3</b> <span data-i="mo">/ міс</span></p>
+        <div class="pips" aria-label="Доступ: F, B"><i class="on">F</i><i class="on">B</i><i>A</i><i>S</i></div>
+        <div class="btns">
+          <a class="btn tg" href="https://t.me/tribute/app?startapp=s1e1M"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg><span class="tgt">Telegram</span><span class="tgp">$3</span></a>
+          <a class="btn web" href="https://web.tribute.tg/s/1e1M" target="_blank" rel="noopener" aria-label="Web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span class="wt">Web</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="rank r-a">
+      <span class="letter" aria-hidden="true">A</span>
+      <div class="kanji" aria-hidden="true"><span>上忍</span></div>
+      <div class="body">
+        <h2 class="name" data-i="a">Джоунин</h2>
+        <p class="price"><b>$5</b> <span data-i="mo">/ міс</span></p>
+        <div class="pips" aria-label="Доступ: F, B, A"><i class="on">F</i><i class="on">B</i><i class="on">A</i><i>S</i></div>
+        <div class="btns">
+          <a class="btn tg" href="https://t.me/tribute/app?startapp=s1e1Z"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg><span class="tgt">Telegram</span><span class="tgp">$5</span></a>
+          <a class="btn web" href="https://web.tribute.tg/s/1e1Z" target="_blank" rel="noopener" aria-label="Web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span class="wt">Web</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="rank r-s">
+      <span class="ring" aria-hidden="true"></span>
+      <span class="letter" aria-hidden="true">S</span>
+      <div class="kanji" aria-hidden="true"><span>影</span></div>
+      <div class="body">
+        <h2 class="name" data-i="s">Каге</h2><span class="crown" data-i="all">все</span>
+        <p class="price"><b>$22</b> <span data-i="mo">/ міс</span></p>
+        <div class="pips" aria-label="Доступ: F, B, A, S"><i class="on">F</i><i class="on">B</i><i class="on">A</i><i class="on">S</i></div>
+        <div class="btns">
+          <a class="btn tg" href="https://t.me/tribute/app?startapp=s1e1W"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg><span class="tgt">Telegram</span><span class="tgp">$22</span></a>
+          <a class="btn web" href="https://web.tribute.tg/s/1e1W" target="_blank" rel="noopener" aria-label="Web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span class="wt">Web</span></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="promo" role="dialog" aria-modal="true" aria-labelledby="promoT" hidden>
+    <div class="promo-card" tabindex="-1">
+      <button class="promo-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="promo-seal" aria-hidden="true">九</div>
+      <h3 id="promoT" class="promo-title" data-i="pTitle"></h3>
+      <div class="promo-off" aria-label="-50%">−<span class="promo-num">50</span>%</div>
+      <p class="promo-text" data-i="pText"></p>
+      <button class="promo-code" type="button"><span class="promo-val"></span><em data-i="pCopy"></em></button>
+      <p class="promo-hint" data-i="pHint"></p>
+    </div>
+  </div>
+
+  <footer data-i="foot">вищий ранг<span></span>відкриває все нижче</footer>
+</main>
+
+<script>
+  // мова: автоматично з браузера; українська або російська, інакше — англійська
+  const T = {
+    uk: { tag: "обери <b>ранг</b>", f: "Генин", b: "Чунин", a: "Джоунин", s: "Каге", mo: "/ міс", all: "все",
+          foot: "вищий ранг<span></span>відкриває все нижче", title: "Ninth — ранги",
+          pTitle: "Ти пробудив силу <b>九</b>", pText: "на будь-яку підписку", pCopy: "Скопіювати",
+          pDone: "Скопійовано ✓", pHint: "Введи промокод під час оплати в Tribute", pClose: "Закрити" },
+    ru: { tag: "выбери <b>ранг</b>", f: "Генин", b: "Чунин", a: "Джоунин", s: "Каге", mo: "/ мес", all: "всё",
+          foot: "высший ранг<span></span>открывает всё ниже", title: "Ninth — ранги",
+          pTitle: "Ты пробудил силу <b>九</b>", pText: "на любую подписку", pCopy: "Скопировать",
+          pDone: "Скопировано ✓", pHint: "Введи промокод при оплате в Tribute", pClose: "Закрыть" },
+    en: { tag: "choose your <b>rank</b>", f: "Genin", b: "Chunin", a: "Jonin", s: "Kage", mo: "/ mo", all: "all",
+          foot: "higher rank<span></span>unlocks everything below", title: "Ninth — ranks",
+          pTitle: "You awakened the power of <b>九</b>", pText: "off any rank", pCopy: "Copy",
+          pDone: "Copied ✓", pHint: "Enter the promo code at checkout on Tribute", pClose: "Close" },
+  };
+  const LANG = detectLang();
+  function detectLang() {
+    // мови браузера по черзі (у порядку, який задав користувач); перша знайома — перемагає
+    for (const l of navigator.languages || [navigator.language || "en"]) {
+      const c = (l || "").toLowerCase().slice(0, 2);
+      if (c === "uk" || c === "ru" || c === "en") return c;
+    }
+    return "en";
+  }
+  (l => {
+    document.documentElement.lang = l;
+    document.title = T[l].title;
+    document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = T[l][el.dataset.i]; });
+  })(LANG);
+
+  // світло за курсором на картках
+  document.querySelectorAll(".rank").forEach(card => {
+    const edge = document.createElement("span");
+    edge.className = "edge"; edge.setAttribute("aria-hidden", "true");
+    card.prepend(edge);
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // поява карток
+  const K = document.documentElement.classList.contains("seen") ? .3 : 1, T0 = performance.now();
+  const reveal = new IntersectionObserver(es => {
+    let n = 0;
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      reveal.unobserve(e.target);
+      const wait = reduce ? 0 : Math.max(0, 1.45 * K - (performance.now() - T0) / 1000);
+      e.target.style.setProperty("--n", wait > 0 ? n : 0);
+      e.target.style.setProperty("--d0", (wait + (wait > 0 ? n : 0) * .12 * K).toFixed(3) + "s");
+      e.target.classList.add("go");
+      n++;
+    });
+  }, { threshold: .2 });
+  document.querySelectorAll(".rank").forEach(el => reveal.observe(el));
+
+  // анімації, яких не видно, ставимо на паузу (економія батареї)
+  // (на паузу стає лише обертання кільця, а не поява самої картки)
+  const io = new IntersectionObserver(es => es.forEach(e =>
+    (e.target.querySelector(".ring") || e.target).classList.toggle("off", !e.isIntersecting)));
+  document.querySelectorAll(".ava, .r-s").forEach(el => io.observe(el));
+
+  // іскри, що піднімаються знизу
+  const fx = { burst() {} };
+  (() => {
+    if (reduce) return;
+    const cv = document.getElementById("embers"), ctx = cv.getContext("2d");
+    const small = innerWidth < 600;
+    const N = small ? 26 : 60;
+    let w, h, dpr;
+    // заздалегідь намальовані іскри трьох відтінків — малювати їх дешево
+    const sprite = hue => {
+      const c = document.createElement("canvas"); c.width = c.height = 64;
+      const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, `hsla(${hue},100%,72%,1)`);
+      gr.addColorStop(.25, `hsla(${hue},100%,60%,.5)`);
+      gr.addColorStop(1, `hsla(${hue},100%,50%,0)`);
+      g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return c;
+    };
+    const SPR = [sprite(20), sprite(32), sprite(196)];
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 2);
+      w = cv.width = innerWidth * dpr; h = cv.height = innerHeight * dpr;
+    };
+    const spawn = (p = {}) => Object.assign(p, {
+      x: Math.random() * w, y: h + Math.random() * h * .3,
+      r: (Math.random() * 1.6 + .5) * dpr * 6,
+      vy: (Math.random() * 30 + 12) * dpr, vx: (Math.random() - .5) * 12 * dpr,  // пікселів за секунду
+      life: 0, max: 7 + Math.random() * 8, ph: Math.random() * 6.28,
+      s: SPR[Math.random() < .28 ? 2 : (Math.random() < .5 ? 0 : 1)]
+    });
+    resize(); addEventListener("resize", resize);
+    let parts = [];
+    for (let i = 0; i < N; i++) { const p = spawn(); p.y = Math.random() * h; p.life = Math.random() * p.max; parts.push(p); }
+    let last = 0, run = true;
+    document.addEventListener("visibilitychange", () => {
+      run = !document.hidden; last = 0; if (run) requestAnimationFrame(tick);
+    });
+    function tick(t) {
+      if (!run) return;
+      if (small && last && t - last < 30) { requestAnimationFrame(tick); return; }  // телефон: ~30 кадрів/с
+      const dt = last ? Math.min((t - last) / 1000, .05) : 0;
+      last = t;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+      let dead = false;
+      for (const p of parts) {
+        p.life += dt; p.ph += dt * 1.8;
+        if (p.temp) { p.vx *= 1 - 2.4 * dt; p.vy *= 1 - 2.4 * dt; p.vy += 20 * dpr * dt; }
+        p.y -= p.vy * dt; p.x += (p.vx + Math.sin(p.ph) * 15 * dpr) * dt;
+        const k = p.life / p.max;
+        if (k >= 1 || p.y < -20) { if (p.temp) { p.dead = dead = true; } else spawn(p); continue; }
+        ctx.globalAlpha = p.temp ? (1 - k) * .95
+                                 : Math.max(0, Math.sin(k * Math.PI) * (.5 + Math.sin(p.ph * 3) * .25));
+        ctx.drawImage(p.s, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+      }
+      if (dead) parts = parts.filter(p => !p.dead);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    // вибух іскор з точки (координати екрана)
+    fx.burst = (x, y, n, power = 1) => {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * 6.283, sp = (90 + Math.random() * 260) * power * dpr;
+        parts.push({ x: x * dpr, y: y * dpr, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, temp: true,
+          r: (Math.random() * 1.4 + .8) * dpr * 6, life: 0, max: .5 + Math.random() * .7, ph: Math.random() * 6.28,
+          s: SPR[Math.random() < .3 ? 2 : (Math.random() < .5 ? 0 : 1)] });
+      }
+    };
+  })();
+
+  // ---------- пасхалки ----------
+  (() => {
+    const swap = (el, a, b) => {           // перезапуск анімації: чергуємо два однакові класи
+      const useA = !el.classList.contains(a);
+      el.classList.remove(a, b); el.classList.add(useA ? a : b);
+    };
+    const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width]; };
+
+    // аватарка: 9 тапів підряд
+    const ava = document.querySelector(".ava"), nine = document.querySelector(".nine"), ranks = document.querySelector(".ranks");
+    const ticks = document.createElement("span"); ticks.className = "ticks"; ticks.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 9; i++) { const d = document.createElement("i"); d.style.setProperty("--t", i); ticks.append(d); }
+    ava.append(ticks);
+    let count = 0, idle;
+    const reset = () => { count = 0; ava.classList.remove("charging"); ticks.querySelectorAll("i").forEach(d => d.classList.remove("lit")); };
+    ava.addEventListener("click", () => {
+      if (ava.classList.contains("awake")) return;
+      const [x, y] = center(ava);
+      swap(ava, "tA", "tB");
+      count++;
+      ava.classList.add("charging");
+      ticks.children[count - 1].classList.add("lit");
+      fx.burst(x, y, 6 + count * 2, .6 + count * .06);
+      clearTimeout(idle);
+      if (count < 9) { idle = setTimeout(reset, 2500); return; }
+      // пробудження
+      ava.classList.add("awake");
+      fx.burst(x, y, 70, 1.6);
+      for (const c of ["", " c2"]) {
+        const wv = document.createElement("span"), size = ava.offsetWidth;
+        wv.className = "wave" + c;
+        Object.assign(wv.style, { left: x - size / 2 + "px", top: y - size / 2 + "px", width: size + "px", height: size + "px" });
+        document.body.append(wv);
+        wv.addEventListener("animationend", () => wv.remove());
+      }
+      nine.classList.remove("on"); void nine.offsetWidth; nine.classList.add("on");
+      swap(ranks, "sA", "sB");
+      if (navigator.vibrate) navigator.vibrate([20, 40, 60]);
+      setTimeout(() => { ava.classList.remove("awake"); reset(); }, 1400);
+      setTimeout(openPromo, 1150);   // після спалаху 九 — нагорода
+    });
+
+    // вікно з промокодом
+    const promo = document.querySelector(".promo"), card = promo.querySelector(".promo-card");
+    const codeBtn = promo.querySelector(".promo-code"), codeLbl = codeBtn.querySelector("em");
+    const num = promo.querySelector(".promo-num");
+    let lastFocus = null;
+    // код зберігається закодованим і розшифровується лише після 9-го тапу
+    const reveal = () => [...atob("n7d0MbTIioCF".split("").reverse().join(""))]
+      .map((ch, i) => String.fromCharCode(ch.charCodeAt(0) ^ ((i * 9 + 0x5A) & 255))).join("");
+    function openPromo() {
+      if (!promo.hidden) return;
+      lastFocus = document.activeElement;
+      codeBtn.classList.remove("done"); codeLbl.textContent = T[LANG].pCopy;
+      promo.querySelector(".promo-val").textContent = reveal();
+      promo.hidden = false;
+      document.documentElement.style.overflow = "hidden";
+      document.getElementById("embers").classList.add("top");   // іскри поверх вікна
+      requestAnimationFrame(() => requestAnimationFrame(() => promo.classList.add("open")));
+      setTimeout(() => card.focus({ preventScroll: true }), 80);   // фокус у вікні (для клавіатури й читалок), без рамки
+      // −50% «набігає» від нуля
+      if (reduce) { num.textContent = "50"; return; }
+      const t0 = performance.now();
+      (function step(t) {
+        const k = Math.min(1, (t - t0) / 700);
+        num.textContent = Math.round(50 * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+      setTimeout(() => { const r = card.getBoundingClientRect(); fx.burst(r.left + r.width / 2, r.top + 60, 26, .8); }, 450);
+    }
+    function closePromo() {
+      if (promo.hidden) return;
+      promo.classList.remove("open");
+      document.documentElement.style.overflow = "";
+      setTimeout(() => { promo.hidden = true; document.getElementById("embers").classList.remove("top"); }, 350);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    promo.querySelector(".promo-x").addEventListener("click", closePromo);
+    promo.addEventListener("click", e => { if (e.target === promo) closePromo(); });
+    addEventListener("keydown", e => { if (e.key === "Escape") closePromo(); });
+    codeBtn.addEventListener("click", async () => {
+      const code = promo.querySelector(".promo-val").textContent.trim();
+      let ok = false;
+      try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {
+        // запасний варіант для старих браузерів
+        const ta = document.createElement("textarea"); ta.value = code; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;opacity:0"; document.body.append(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (e2) {}
+        ta.remove();
+      }
+      if (!ok) {   // не вийшло скопіювати — хоч виділимо код, щоб скопіювати вручну
+        const rg = document.createRange(); rg.selectNodeContents(promo.querySelector(".promo-val"));
+        getSelection().removeAllRanges(); getSelection().addRange(rg); return;
+      }
+      codeBtn.classList.add("done"); codeLbl.textContent = T[LANG].pDone;
+      const r = codeBtn.getBoundingClientRect(); fx.burst(r.right - 50, r.top + r.height / 2, 16, .5);
+      if (navigator.vibrate) navigator.vibrate(15);
+    });
+
+    // слово Ninth: пишеться наново + печатка 九
+    const brand = document.querySelector(".brand"), header = document.querySelector("header");
+    const hanko = document.createElement("span"); hanko.className = "hanko"; hanko.textContent = "九";
+    hanko.setAttribute("aria-hidden", "true");
+    header.append(hanko);
+    brand.addEventListener("click", () => {
+      const rg = document.createRange(); rg.selectNodeContents(brand);
+      const t = rg.getBoundingClientRect(), hr = header.getBoundingClientRect();
+      hanko.style.left = (t.right - hr.left + 4) + "px";
+      hanko.style.top = (t.top - hr.top - hanko.offsetHeight * .35) + "px";
+      swap(brand, "wA", "wB"); swap(hanko, "hA", "hB"); swap(header, "jA", "jB");
+      setTimeout(() => { const r = hanko.getBoundingClientRect(); fx.burst(r.left + r.width / 2, r.top + r.height / 2, 14, .5); }, 420);
+    });
+  })();
+</script>
+</body>
+</html>
